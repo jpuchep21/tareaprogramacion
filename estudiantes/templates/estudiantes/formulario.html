@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Registro de Estudiante</title>
+    
+    <style>
+        
+        /* ¡NUEVO! Keyframes para la animación de entrada */
+        @keyframes fadeInSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(25px); /* Empieza 25px más abajo */
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0); /* Termina en su posición original */
+            }
+        }
+
+        /* ¡NUEVO! Keyframes para la vibración del error */
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-6px); }
+            40%, 80% { transform: translateX(6px); }
+        }
+
+        /* Estilo general del cuerpo */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            color: #333;
+            line-height: 1.6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+
+            /* ¡NUEVO! Fondo de gradiente suave */
+            background-color: #f4f7f6; /* Fallback */
+            background-image: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+
+        /* Contenedor del formulario (la "tarjeta") */
+        .form-container {
+            max-width: 500px;
+            width: 100%;
+            background-color: #ffffff;
+            padding: 30px 35px; /* Un poco más de padding */
+            border-radius: 12px; /* Bordes más redondeados */
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+            border: 1px solid #e0e0e0;
+            
+            /* ¡NUEVO! Aplicamos la animación de entrada */
+            animation: fadeInSlideUp 0.7s ease-out forwards;
+        }
+
+        /* Título del formulario */
+        h2 {
+            text-align: center;
+            color: #2c3e50;
+            margin-top: 0;
+            margin-bottom: 25px;
+            font-weight: 700;
+        }
+
+        /* ... */
+        form p {
+            margin-bottom: 20px;
+        }
+
+        /* ... */
+        form label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+            color: #555;
+        }
+
+        /* Estilo de las cajas de texto */
+        form input[type="text"],
+        form input[type="email"],
+        form input[type="number"] {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box; 
+            /* ¡ACTUALIZADO! Transición más suave */
+            transition: all 0.3s ease; 
+        }
+
+        /* Efecto al hacer clic en la caja de texto */
+        form input[type="text"]:focus,
+        form input[type="email"]:focus,
+        form input[type="number"]:focus {
+            border-color: #007bff;
+            /* ¡NUEVO! Sombra de enfoque más sutil */
+            box-shadow: 0 0 0 4px rgba(0,123,255,0.1); 
+            outline: none;
+        }
+
+        /* Estilo del botón */
+        button {
+            width: 100%;
+            padding: 12px 15px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            
+            /* ¡ACTUALIZADO! Transición para el efecto hover */
+            transition: background-color 0.2s, transform 0.2s, box-shadow 0.2s;
+        }
+
+        /* ¡NUEVO! Efecto 'hover' mejorado para el botón */
+        button:hover {
+            background-color: #0056b3;
+            transform: translateY(-2px); /* Levanta el botón */
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15); /* Sombra más pronunciada */
+        }
+        
+        /* ¡NUEVO! Efecto al hacer clic en el botón */
+        button:active {
+            transform: translateY(0); /* Vuelve a su sitio */
+            box-shadow: none; /* Sin sombra */
+        }
+
+        /* ¡REQUISITO DEL PDF!
+          Estilo mejorado para la lista de errores.
+        */
+        .errorlist {
+            list-style-type: none;
+            padding: 10px 12px;
+            margin: 0 0 15px 0;
+            background-color: #ffebeB;
+            border: 1px solid #ff5252;
+            border-radius: 6px;
+            color: #c00;
+            font-weight: 500;
+            font-size: 0.9em;
+
+            /* ¡NUEVO! Aplicamos la animación de vibración */
+            animation: shake 0.5s ease-in-out;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="form-container">
+        <h2>Formulario de Registro</h2>
+        <form method="POST">
+            {% csrf_token %}
+            
+            {{ form.as_p }}
+            
+            <button type="submit">Registrar</button>
+        </form>
+    </div>
+
+</body>
+</html>
